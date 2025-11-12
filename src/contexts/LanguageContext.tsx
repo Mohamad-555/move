@@ -478,6 +478,35 @@ const translations = {
     'auth.register.loginLink': 'Log in here',
     'auth.register.backToHome': 'Back to Home',
 
+    // Authentication - Forgot Password
+    'auth.forgotPassword.heroTitle': 'Reset Your Password',
+    'auth.forgotPassword.heroSubtitle': 'We\'ll help you recover access to your account quickly and securely.',
+    'auth.forgotPassword.title': 'Forgot Password?',
+    'auth.forgotPassword.subtitle': 'Enter your email address and we\'ll send you a link to reset your password.',
+    'auth.forgotPassword.emailLabel': 'Email Address',
+    'auth.forgotPassword.emailPlaceholder': 'your.email@example.com',
+    'auth.forgotPassword.submitButton': 'Send Reset Link',
+    'auth.forgotPassword.backToLogin': 'Back to Login',
+    'auth.forgotPassword.backToHome': 'Back to Home',
+    'auth.forgotPassword.successTitle': 'Check Your Email',
+    'auth.forgotPassword.successMessage': 'We\'ve sent a password reset link to your email address. Please check your inbox and follow the instructions.',
+    'auth.forgotPassword.emailSentTo': 'Email sent to:',
+    'auth.forgotPassword.didntReceive': 'Didn\'t receive the email?',
+    'auth.forgotPassword.resend': 'Resend',
+
+    // Authentication - Reset Password
+    'auth.resetPassword.heroTitle': 'Create New Password',
+    'auth.resetPassword.heroSubtitle': 'Choose a strong password to secure your account.',
+    'auth.resetPassword.title': 'Reset Password',
+    'auth.resetPassword.subtitle': 'Enter your new password below to complete the reset process.',
+    'auth.resetPassword.passwordLabel': 'New Password',
+    'auth.resetPassword.passwordPlaceholder': 'Enter your new password',
+    'auth.resetPassword.confirmPasswordLabel': 'Confirm New Password',
+    'auth.resetPassword.confirmPasswordPlaceholder': 'Re-enter your new password',
+    'auth.resetPassword.submitButton': 'Reset Password',
+    'auth.resetPassword.backToLogin': 'Back to Login',
+    'auth.resetPassword.backToHome': 'Back to Home',
+
     // Authentication - Errors
     'auth.errors.emailRequired': 'Email is required',
     'auth.errors.emailInvalid': 'Please enter a valid email address',
@@ -955,6 +984,35 @@ const translations = {
     'auth.register.haveAccount': 'لديك حساب بالفعل؟',
     'auth.register.loginLink': 'سجّل دخولك هنا',
     'auth.register.backToHome': 'العودة للرئيسية',
+
+    // Authentication - Forgot Password
+    'auth.forgotPassword.heroTitle': 'إعادة تعيين كلمة المرور',
+    'auth.forgotPassword.heroSubtitle': 'سنساعدك على استعادة الوصول إلى حسابك بسرعة وأمان.',
+    'auth.forgotPassword.title': 'نسيت كلمة المرور؟',
+    'auth.forgotPassword.subtitle': 'أدخل عنوان بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.',
+    'auth.forgotPassword.emailLabel': 'البريد الإلكتروني',
+    'auth.forgotPassword.emailPlaceholder': 'your.email@example.com',
+    'auth.forgotPassword.submitButton': 'إرسال رابط إعادة التعيين',
+    'auth.forgotPassword.backToLogin': 'العودة لتسجيل الدخول',
+    'auth.forgotPassword.backToHome': 'العودة للرئيسية',
+    'auth.forgotPassword.successTitle': 'تحقق من بريدك الإلكتروني',
+    'auth.forgotPassword.successMessage': 'لقد أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني. يرجى التحقق من صندوق الوارد واتباع التعليمات.',
+    'auth.forgotPassword.emailSentTo': 'تم الإرسال إلى:',
+    'auth.forgotPassword.didntReceive': 'لم تستلم البريد الإلكتروني؟',
+    'auth.forgotPassword.resend': 'إعادة الإرسال',
+
+    // Authentication - Reset Password
+    'auth.resetPassword.heroTitle': 'إنشاء كلمة مرور جديدة',
+    'auth.resetPassword.heroSubtitle': 'اختر كلمة مرور قوية لتأمين حسابك.',
+    'auth.resetPassword.title': 'إعادة تعيين كلمة المرور',
+    'auth.resetPassword.subtitle': 'أدخل كلمة المرور الجديدة أدناه لإكمال عملية إعادة التعيين.',
+    'auth.resetPassword.passwordLabel': 'كلمة المرور الجديدة',
+    'auth.resetPassword.passwordPlaceholder': 'أدخل كلمة المرور الجديدة',
+    'auth.resetPassword.confirmPasswordLabel': 'تأكيد كلمة المرور الجديدة',
+    'auth.resetPassword.confirmPasswordPlaceholder': 'أعد إدخال كلمة المرور الجديدة',
+    'auth.resetPassword.submitButton': 'إعادة تعيين كلمة المرور',
+    'auth.resetPassword.backToLogin': 'العودة لتسجيل الدخول',
+    'auth.resetPassword.backToHome': 'العودة للرئيسية',
 
     // Authentication - Errors
     'auth.errors.emailRequired': 'البريد الإلكتروني مطلوب',

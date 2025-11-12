@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, UserPlus } from 'lucide-react';
+import { ArrowRight, UserPlus, Eye, EyeOff } from 'lucide-react';
 
 const Register = () => {
   const { t, language } = useLanguage();
@@ -25,6 +25,9 @@ const Register = () => {
     password: '',
     confirmPassword: '',
   });
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -81,10 +84,10 @@ const Register = () => {
       <div
         className="hidden lg:flex lg:w-1/2 relative bg-cover bg-center"
         style={{
-          backgroundImage: 'url(https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=2073)',
+          backgroundImage: 'url(https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070)',
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-[#004D40]/90 to-[#00695C]/80" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/90 to-[#00796B]/85" />
         <div className="relative z-10 flex flex-col justify-center px-16 text-white">
           <Link to="/" className="mb-12">
             <div className="text-4xl font-bold">
@@ -131,7 +134,7 @@ const Register = () => {
                   className={`h-12 ${errors.fullName ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
                 />
                 {errors.fullName && (
-                  <p className="text-sm text-red-500 mt-1">{errors.fullName}</p>
+                  <p className="text-sm text-red-500 mt-1 animate-fade-in">{errors.fullName}</p>
                 )}
               </div>
 
@@ -149,7 +152,7 @@ const Register = () => {
                   className={`h-12 ${errors.email ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
                 />
                 {errors.email && (
-                  <p className="text-sm text-red-500 mt-1">{errors.email}</p>
+                  <p className="text-sm text-red-500 mt-1 animate-fade-in">{errors.email}</p>
                 )}
               </div>
 
@@ -157,17 +160,26 @@ const Register = () => {
                 <Label htmlFor="password" className="text-foreground font-medium">
                   {t('auth.register.passwordLabel')}
                 </Label>
-                <Input
-                  id="password"
-                  name="password"
-                  type="password"
-                  placeholder={t('auth.register.passwordPlaceholder')}
-                  value={formData.password}
-                  onChange={handleChange}
-                  className={`h-12 ${errors.password ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
-                />
+                <div className="relative">
+                  <Input
+                    id="password"
+                    name="password"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder={t('auth.register.passwordPlaceholder')}
+                    value={formData.password}
+                    onChange={handleChange}
+                    className={`h-12 pr-10 ${errors.password ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  </button>
+                </div>
                 {errors.password && (
-                  <p className="text-sm text-red-500 mt-1">{errors.password}</p>
+                  <p className="text-sm text-red-500 mt-1 animate-fade-in">{errors.password}</p>
                 )}
               </div>
 
@@ -175,17 +187,26 @@ const Register = () => {
                 <Label htmlFor="confirmPassword" className="text-foreground font-medium">
                   {t('auth.register.confirmPasswordLabel')}
                 </Label>
-                <Input
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  type="password"
-                  placeholder={t('auth.register.confirmPasswordPlaceholder')}
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                  className={`h-12 ${errors.confirmPassword ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
-                />
+                <div className="relative">
+                  <Input
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    placeholder={t('auth.register.confirmPasswordPlaceholder')}
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                    className={`h-12 pr-10 ${errors.confirmPassword ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  </button>
+                </div>
                 {errors.confirmPassword && (
-                  <p className="text-sm text-red-500 mt-1">{errors.confirmPassword}</p>
+                  <p className="text-sm text-red-500 mt-1 animate-fade-in">{errors.confirmPassword}</p>
                 )}
               </div>
 

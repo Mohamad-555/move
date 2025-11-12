@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, LogIn } from 'lucide-react';
+import { ArrowRight, LogIn, Eye, EyeOff } from 'lucide-react';
 
 const Login = () => {
   const { t, language } = useLanguage();
@@ -21,6 +21,8 @@ const Login = () => {
     email: '',
     password: '',
   });
+
+  const [showPassword, setShowPassword] = useState(false);
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -63,10 +65,10 @@ const Login = () => {
       <div
         className="hidden lg:flex lg:w-1/2 relative bg-cover bg-center"
         style={{
-          backgroundImage: 'url(https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=2070)',
+          backgroundImage: 'url(https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?q=80&w=2074)',
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-[#004D40]/90 to-[#00695C]/80" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/90 to-[#00796B]/85" />
         <div className="relative z-10 flex flex-col justify-center px-16 text-white">
           <Link to="/" className="mb-12">
             <div className="text-4xl font-bold">
@@ -113,7 +115,7 @@ const Login = () => {
                   className={`h-12 ${errors.email ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
                 />
                 {errors.email && (
-                  <p className="text-sm text-red-500 mt-1">{errors.email}</p>
+                  <p className="text-sm text-red-500 mt-1 animate-fade-in">{errors.email}</p>
                 )}
               </div>
 
@@ -129,17 +131,26 @@ const Login = () => {
                     {t('auth.login.forgotPassword')}
                   </Link>
                 </div>
-                <Input
-                  id="password"
-                  name="password"
-                  type="password"
-                  placeholder={t('auth.login.passwordPlaceholder')}
-                  value={formData.password}
-                  onChange={handleChange}
-                  className={`h-12 ${errors.password ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
-                />
+                <div className="relative">
+                  <Input
+                    id="password"
+                    name="password"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder={t('auth.login.passwordPlaceholder')}
+                    value={formData.password}
+                    onChange={handleChange}
+                    className={`h-12 pr-10 ${errors.password ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  </button>
+                </div>
                 {errors.password && (
-                  <p className="text-sm text-red-500 mt-1">{errors.password}</p>
+                  <p className="text-sm text-red-500 mt-1 animate-fade-in">{errors.password}</p>
                 )}
               </div>
 
